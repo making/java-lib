@@ -42,7 +42,11 @@ jobs:
         4. If there are no changes, stop without creating a pull request.
         5. Otherwise, create a branch named
            chore/update-dependencies-${{ github.run_id }}-${{ github.run_attempt }},
-           commit the changes, push it, and open a pull request against develop:
+           commit the changes, push it, and open a pull request against develop.
+           End the commit message with:
+             Co-Authored-By: $ANTHROPIC_MODEL <noreply@anthropic.com>
+           using the actual model name from the environment, not a hardcoded name.
+           Open the pull request with:
              gh pr create --base develop --title "Update dependencies" --body "..."
            The body must list the updated dependencies and the test result.
       allowed_tools: "Read,Write,Edit,Bash(git:*),Bash(gh:*),Bash(./mvnw:*),Bash(mvn:*)"
