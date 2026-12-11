@@ -30,6 +30,9 @@ jobs:
            to the latest release versions:
              ./mvnw versions:use-latest-releases -DallowSnapshots=false
              ./mvnw versions:update-properties -DallowSnapshots=false -DexcludeProperties=java.version
+           Only update to stable release versions. Do not update to alpha, beta, RC,
+           milestone, snapshot or other pre-release versions unless the project already
+           uses that pre-release version.
            Do not change the project version.
         2. Run the formatter and the full test suite:
              ./mvnw spring-javaformat:apply test
