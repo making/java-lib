@@ -12,6 +12,10 @@ concurrency:
 
 jobs:
   update:
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
     uses: categolj/workflows/.github/workflows/claude-code-with-local-llm.yaml@main
     with:
       # A pull request created with GITHUB_TOKEN does not trigger other workflows.
