@@ -42,6 +42,7 @@ jobs:
              gh pr create --base develop --title "Update dependencies" --body "..."
            The body must list the updated dependencies and the test result.
       allowed_tools: "Read,Write,Edit,Bash(git:*),Bash(gh:*),Bash(./mvnw:*),Bash(mvn:*)"
+      timeout_minutes: 60
     secrets:
       CONSOLE_URL: ${{ secrets.CONSOLE_URL }}
       API_URL: ${{ secrets.API_URL }}
